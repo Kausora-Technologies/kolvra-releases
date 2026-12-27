@@ -60,7 +60,7 @@ jobs:
           New-Item -ItemType Directory staging | Out-Null
           gh release download $tag --repo $env:SOURCE_REPOSITORY --dir staging
           if ($LASTEXITCODE) { throw 'Candidate download failed' }
-          $series = gh api "repos/$env:SOURCE_REPOSITORY/contents/patches/zeroclaw-0.8.6/series.json?ref=$env:SOURCE_COMMIT" --jq .content
+          $series = gh api "repos/$env:SOURCE_REPOSITORY/contents/patches/zeroclaw-0.9.1/series.json?ref=$env:SOURCE_COMMIT" --jq .content
           if ($LASTEXITCODE) { throw 'Exact-source native series unavailable' }
           $seriesPath = Join-Path $env:RUNNER_TEMP 'zeroclaw-series.json'
           [IO.File]::WriteAllBytes($seriesPath, [Convert]::FromBase64String(($series -join "")))
